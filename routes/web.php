@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HobbyController;
+use App\Http\Controllers\SkillController;
 
 // Public Portfolio
 Route::get('/', [PortfolioController::class, 'index'])
@@ -40,9 +41,21 @@ Route::middleware(['auth', 'verified', 'owner'])->group(function () {
     Route::put('/admin/contact', [ContactController::class, 'update'])
         ->name('admin.contact.update');
 
-    // Manage Skills
-    Route::inertia('/admin/skills', 'admin/Skills')
+    
+    // Skills Management
+
+    Route::get('/admin/skills', [SkillController::class, 'index'])
         ->name('admin.skills');
+
+    Route::post('/admin/skills', [SkillController::class, 'store'])
+        ->name('admin.skills.store');
+
+    Route::put('/admin/skills/{skill}', [SkillController::class, 'update'])
+        ->name('admin.skills.update');
+
+    Route::delete('/admin/skills/{skill}', [SkillController::class, 'destroy'])
+        ->name('admin.skills.destroy');
+    ;
 
     // Manage Experience
     Route::inertia('/admin/experience', 'admin/Experience')

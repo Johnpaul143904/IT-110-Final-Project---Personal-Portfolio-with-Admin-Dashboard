@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { ref, computed, watch, onBeforeUnmount } from 'vue';
 
 interface Project {
     id: number;
@@ -8,6 +8,7 @@ interface Project {
     description: string;
     category: string;
     project_url: string | null;
+    image: string | null;
 }
 
 type ProjectForm = {
@@ -15,7 +16,11 @@ type ProjectForm = {
     description: string;
     category: string;
     project_url: string;
-}
+    image: {
+        name: string;
+        file?: File;
+    }[];
+};
 
 defineProps<{
     projects: Project[];
@@ -26,23 +31,58 @@ const editingId = ref<number | null>(null);
 const processing = ref(false);
 const errors = ref<Record<string, string[]>>({});
 
+const existingImage = ref<string | null>(null);
+const newImagePreview = ref<string | null>(null);
+
 const form = ref<ProjectForm>({
     title: '',
     description: '',
     category: '',
     project_url: '',
+    image: [],
 });
+
+// Display new image or existing image
+const imagePreview = computed(() => {
+    return newImagePreview.value || existingImage.value;
+});
+
+// Remove temporary preview URL
+function clearPreview() {
+    if (newImagePreview.value) {
+        URL.revokeObjectURL(newImagePreview.value);
+        newImagePreview.value = null;
+    }
+}
+
+// Watch selected image
+watch(
+    () => form.value.image?.[0]?.file,
+    (file) => {
+        clearPreview();
+
+        if (file) {
+            newImagePreview.value = URL.createObjectURL(file);
+        }
+    }
+);
+
+onBeforeUnmount(clearPreview);
 
 // Open Add Project form
 function addProject() {
     editingId.value = null;
     errors.value = {};
+    existingImage.value = null;
+
+    clearPreview();
 
     form.value = {
         title: '',
         description: '',
         category: '',
         project_url: '',
+        image: [],
     };
 
     showForm.value = true;
@@ -53,26 +93,62 @@ function editProject(project: Project) {
     editingId.value = project.id;
     errors.value = {};
 
+    clearPreview();
+
+    existingImage.value = project.image;
+
     form.value = {
         title: project.title,
         description: project.description,
         category: project.category,
         project_url: project.project_url ?? '',
+        image: [],
     };
 
     showForm.value = true;
 }
 
+// Close form
+function closeForm() {
+    showForm.value = false;
+    editingId.value = null;
+    existingImage.value = null;
+    errors.value = {};
+
+    clearPreview();
+
+    form.value = {
+        title: '',
+        description: '',
+        category: '',
+        project_url: '',
+        image: [],
+    };
+}
+
 // Save or update project
 function saveProject(data: ProjectForm) {
+    if (processing.value) {
+        return;
+    }
+
     processing.value = true;
     errors.value = {};
 
+    const payload = {
+        title: data.title,
+        description: data.description,
+        category: data.category,
+        project_url: data.project_url,
+        image: data.image?.[0]?.file ?? null,
+    };
+
     const options = {
+        forceFormData: true,
         preserveScroll: true,
 
         onSuccess: () => {
-            showForm.value = false;
+            closeForm();
         },
 
         onError: (validationErrors: Record<string, string>) => {
@@ -89,13 +165,16 @@ function saveProject(data: ProjectForm) {
     };
 
     if (editingId.value !== null) {
-        router.put(
+        router.post(
             `/projects/${editingId.value}`,
-            data,
+            {
+                ...payload,
+                _method: 'PUT',
+            },
             options
         );
     } else {
-        router.post('/projects', data, options);
+        router.post('/projects', payload, options);
     }
 }
 
@@ -107,6 +186,12 @@ function deleteProject(id: number) {
 
     router.delete(`/projects/${id}`, {
         preserveScroll: true,
+
+        onSuccess: () => {
+            if (editingId.value === id) {
+                closeForm();
+            }
+        },
     });
 }
 </script>
@@ -129,7 +214,9 @@ function deleteProject(id: number) {
             </div>
 
             <button
-                class="rounded-lg bg-primary px-4 py-2 text-primary-foreground"
+                type="button"
+                :disabled="processing"
+                class="rounded-lg bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
                 @click="addProject"
             >
                 + Add Project
@@ -146,12 +233,14 @@ function deleteProject(id: number) {
             </h2>
 
             <FormKit
+                :key="editingId ?? 'new'"
                 type="form"
                 v-model="form"
                 :actions="false"
                 :input-errors="errors"
                 @submit="saveProject"
             >
+                <!-- Project Title -->
                 <FormKit
                     type="text"
                     name="title"
@@ -161,15 +250,18 @@ function deleteProject(id: number) {
                     outer-class="mb-4"
                 />
 
+                <!-- Description -->
                 <FormKit
                     type="textarea"
                     name="description"
                     label="Description"
                     validation="required|length:1,5000"
+                    :rows="5"
                     input-class="w-full rounded-md border bg-transparent p-2"
                     outer-class="mb-4"
                 />
 
+                <!-- Category -->
                 <FormKit
                     type="text"
                     name="category"
@@ -179,6 +271,7 @@ function deleteProject(id: number) {
                     outer-class="mb-4"
                 />
 
+                <!-- Project URL -->
                 <FormKit
                     type="url"
                     name="project_url"
@@ -188,19 +281,58 @@ function deleteProject(id: number) {
                     outer-class="mb-4"
                 />
 
+                <!-- Project Image -->
+                <FormKit
+                    type="file"
+                    name="image"
+                    :label="editingId !== null
+                        ? 'Replace Project Image (Optional)'
+                        : 'Project Image'"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    :multiple="false"
+                    :validation="editingId === null ? 'required' : ''"
+                    help="Accepted formats: JPG, JPEG, PNG, WEBP. Maximum size: 2 MB."
+                    input-class="w-full rounded-md border p-2"
+                    outer-class="mb-4"
+                />
+
+                <!-- Image Preview -->
+                <div
+                    v-if="imagePreview"
+                    class="mb-4"
+                >
+                    <p class="mb-2 text-sm font-medium">
+                        {{ newImagePreview ? 'New Image Preview' : 'Current Image' }}
+                    </p>
+
+                    <img
+                        :src="imagePreview"
+                        alt="Project image preview"
+                        class="h-48 w-full max-w-sm rounded-lg border object-contain"
+                    />
+                </div>
+
+                <!-- Form Buttons -->
                 <div class="flex gap-3">
                     <button
                         type="submit"
                         :disabled="processing"
                         class="rounded-lg bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
                     >
-                        {{ processing ? 'Saving...' : 'Save Project' }}
+                        {{
+                            processing
+                                ? 'Saving...'
+                                : editingId !== null
+                                    ? 'Update Project'
+                                    : 'Save Project'
+                        }}
                     </button>
 
                     <button
                         type="button"
+                        :disabled="processing"
                         class="rounded-lg border px-4 py-2"
-                        @click="showForm = false"
+                        @click="closeForm"
                     >
                         Cancel
                     </button>
@@ -213,6 +345,7 @@ function deleteProject(id: number) {
             <table class="w-full text-left text-sm">
                 <thead class="bg-muted">
                     <tr>
+                        <th class="p-4">Image</th>
                         <th class="p-4">Title</th>
                         <th class="p-4">Category</th>
                         <th class="p-4">Description</th>
@@ -222,7 +355,7 @@ function deleteProject(id: number) {
 
                 <tbody>
                     <tr v-if="projects.length === 0">
-                        <td colspan="4" class="p-6 text-center">
+                        <td colspan="5" class="p-6 text-center">
                             No projects available.
                         </td>
                     </tr>
@@ -232,29 +365,54 @@ function deleteProject(id: number) {
                         :key="project.id"
                         class="border-t"
                     >
+                        <!-- Image -->
                         <td class="p-4">
+                            <img
+                                v-if="project.image"
+                                :src="project.image"
+                                :alt="project.title"
+                                class="h-20 w-28 rounded-md border object-cover"
+                            />
+
+                            <div
+                                v-else
+                                class="flex h-20 w-28 items-center justify-center rounded-md border bg-muted text-xs"
+                            >
+                                No Image
+                            </div>
+                        </td>
+
+                        <!-- Title -->
+                        <td class="p-4 font-medium">
                             {{ project.title }}
                         </td>
 
+                        <!-- Category -->
                         <td class="p-4">
                             {{ project.category }}
                         </td>
 
-                        <td class="p-4">
+                        <!-- Description -->
+                        <td class="max-w-md whitespace-pre-line break-words p-4">
                             {{ project.description }}
                         </td>
 
+                        <!-- Actions -->
                         <td class="p-4">
-                            <div class="flex gap-2">
+                            <div class="flex flex-wrap gap-2">
                                 <button
-                                    class="rounded-md border px-3 py-1"
+                                    type="button"
+                                    :disabled="processing"
+                                    class="rounded-md bg-blue-600 px-3 py-1.5 text-white"
                                     @click="editProject(project)"
                                 >
                                     Edit
                                 </button>
 
                                 <button
-                                    class="rounded-md bg-red-600 px-3 py-1 text-white"
+                                    type="button"
+                                    :disabled="processing"
+                                    class="rounded-md bg-red-600 px-3 py-1.5 text-white"
                                     @click="deleteProject(project.id)"
                                 >
                                     Delete
@@ -265,5 +423,11 @@ function deleteProject(id: number) {
                 </tbody>
             </table>
         </div>
+
+        <!-- Total Projects -->
+        <p class="text-sm text-muted-foreground">
+            Total Projects: {{ projects.length }}
+        </p>
+
     </div>
 </template>

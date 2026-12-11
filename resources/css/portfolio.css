@@ -113,11 +113,6 @@ html {
 	opacity: 0.8;
 }
 
-
-/* =========================================
-   ABOUT ME SECTION
-========================================= */
-
 .about {
     margin: 20px;
     padding: 0 20px;
@@ -274,14 +269,15 @@ html {
 .skills-container {
     padding: 10px;
     min-height: 30dvh;
-	
-	h3 {
-            font-size: 22px;
-            color: white;
-            background-color: #1f4d3a;
-            margin-bottom: 20px;
-            padding: 10px;
-            border-radius: 5px;
+
+    h3 {
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+        background-color: #1f4d3a;
+        margin-bottom: 20px;
+        padding: 10px;
+        border-radius: 5px;
     }
 
     .skills {
@@ -289,17 +285,7 @@ html {
         flex-wrap: wrap;
         gap: 15px;
         justify-content: center;
-
-
-		/*display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-		justify-content: center;*/
-        
-        p {
-			margin-top: 10px;
-			font-size: 16px;
-			overflow-wrap: anywhere;
-        }
+        align-items: stretch;
 
         .card {
             width: 190px;
@@ -307,32 +293,47 @@ html {
             min-height: 200px;
             background-color: #2e7658;
             color: #dceadf;
-            padding: 35px;
+            padding: 25px;
             margin: 0 15px 15px 15px;
             border-radius: 10px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            
-			/* I use this to center all content within the card */
-			display: flex;
-            flex-direction: column;
-            flex-wrap: wrap; /**/
-            justify-content: center;
-            align-items: center;
-			text-align: center;
-		}
 
-        img {
-			display: block;
-            margin: 0px auto;
-            width: 40px;
-            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+
+            img {
+                display: block;
+                margin: 0 auto;
+                width: 40px;
+                height: 40px;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+
+            h4 {
+                font-size: 18px;
+                font-weight: 700;
+                margin-top: 12px;
+                overflow-wrap: anywhere;
+            }
+
+            p {
+                margin-top: 10px;
+                font-size: 16px;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+                white-space: pre-line;
+            }
         }
-	}
+    }
 }
 
-.project-container{
+.project-container {
     margin: 20px;
-    padding: 0 20px;
+    padding: 0 20px 20px;
     border-radius: 5px;
     min-height: 100dvh;
     display: flex;
@@ -342,6 +343,7 @@ html {
 
     h2 {
         font-size: 22px;
+        font-weight: 700;
         color: white;
         background-color: #1f4d3a;
         margin-bottom: 20px;
@@ -350,53 +352,77 @@ html {
         text-align: center;
     }
 
-    .projecto-card-container{
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;}
+    .projecto-card-container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        align-items: stretch;
+    }
 
-    .project-card{
-        width: 200px;
+    .project-card {
+        width: 100%;
+        min-width: 0;
         height: auto;
         min-height: 200px;
         background-color: #2e7658;
         color: #dceadf;
-        padding: 35px;
-        margin: 0 15px 15px 15px;
+        padding: 25px;
         border-radius: 10px;
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        flex: 1; /*parehas sila og width ug automatically mo-share sa available space.*/
 
-        display: inline-block;
-        vertical-align: top;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
-        img {
-			display: block;
-            margin: 0 auto;
+        img,
+        .project-placeholder {
             width: 100%;
-            max-width: 200px;
-            height: 300px;
-            object-fit: cover;
+            max-width: 300px;
+            height: 250px;
+            margin: 0 auto 15px;
+            border-radius: 5px;
         }
 
-        h3{
+        img {
+            display: block;
+            object-fit: contain;
+            background-color: #dceadf;
+        }
+
+        .project-placeholder {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #dceadf;
+            color: #1f4d3a;
+        }
+
+        h3 {
+            width: 100%;
             font-size: 22px;
+            font-weight: 700;
             color: white;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             padding: 10px;
             text-align: center;
             background-color: #84c0a6;
             border-radius: 5px;
+            overflow-wrap: anywhere;
         }
 
         p {
-			margin: 30px 0px;
-			font-size: 16px;
-			overflow-wrap: anywhere;
+            width: 100%;
+            margin: 10px 0 20px;
+            font-size: 16px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
             text-align: justify;
         }
 
-        a {
+        .project-button {
+            display: inline-block;
+            margin-top: auto;
             padding: 10px 20px;
             background-color: #1f4d3a;
             color: white;
@@ -406,8 +432,17 @@ html {
             text-align: center;
         }
 
+        .project-button:hover {
+            background-color: #16382a;
+        }
     }
 
+    .empty-projects {
+        grid-column: 1 / -1;
+        padding: 30px;
+        text-align: center;
+        color: #1f4d3a;
+    }
 }
 
 .education {
@@ -591,35 +626,22 @@ html {
     }
 
     /* About: stack the two columns */
-    .info-container {
-        flex-direction: column;
-
-        .info,
-        .info2 {
-            width: 100%;
+    .project-container {
+        .projecto-card-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .info {
-            border-right: none;
-            border-bottom: 2px solid #1f4d3a;
+        .project-card {
+            padding: 20px;
+        }
+    }
 
-            .contact {
-                li {
-                    span {
-                        min-width: 0;
-                        overflow-wrap: anywhere;
-                    }
-                }
+        .info .contact li {
+            img,
+            i {
+                flex-shrink: 0; /*prevents an element from shrinking/mogamay in size within a flex container.*/
             }
         }
-    }
-
-    .info .contact li {
-        img,
-        i {
-            flex-shrink: 0; /*prevents an element from shrinking/mogamay in size within a flex container.*/
-        }
-    }
 
     .skills-container {
         .skills {
@@ -702,8 +724,28 @@ html {
 
     .about,
     .project-container {
-        margin: 10px;
-        padding: 0 10px;
+        .projecto-card-container {
+            grid-template-columns: 1fr;
+        }
+
+        .project-card {
+            padding: 25px 20px;
+
+            img,
+            .project-placeholder {
+                max-width: 100%;
+                height: 240px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            p {
+                margin: 15px 0;
+                text-align: left;
+            }
+        }
     }
 
     .about h2,

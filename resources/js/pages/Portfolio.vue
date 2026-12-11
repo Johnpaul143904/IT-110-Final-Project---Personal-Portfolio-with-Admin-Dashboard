@@ -10,6 +10,7 @@ interface Project {
     description: string;
     category: string;
     project_url: string | null;
+    image: string | null;
 }
 
 interface Profile {
@@ -33,10 +34,18 @@ interface Hobby {
     icon: string;
 }
 
+interface Skill {
+    id: number;
+    name: string;
+    icon: string;
+    description: string | null;
+}
+
 defineProps<{
     profile: Profile;
     projects: Project[];
     hobbies: Hobby[];
+    skills: Skill[];
 }>();
 </script>
 
@@ -192,51 +201,28 @@ defineProps<{
                 </section>
                 <section class="skills-container" id="skills">
                     <h3>Skills</h3>
+
                     <div class="skills">
-                        
-                        <div class="card">
 
-                            <img src="/images/HTML.png" alt="HTML" >
+                        <div
+                            v-for="skill in skills"
+                            :key="skill.id"
+                            class="card"
+                        >
+                            <img
+                                :src="skill.icon"
+                                :alt="skill.name"
+                            />
 
-                            <p>Creasting webpage structure</p>
+                            <h4>{{ skill.name }}</h4>
 
+                            <p>{{ skill.description }}</p>
                         </div>
 
-                        <div class="card">
+                        <p v-if="skills.length === 0">
+                            No skills available yet.
+                        </p>
 
-                            <img src="/images/css.png" alt="CSS" >
-
-                            <p>Styling and designing webpages</p>
-
-                        </div>
-                        <div class="card">
-
-                            <img src="/images/SCRIPT.png" alt="JavaScript" >
-
-                            <p>Creating interactive web experiences</p>
-
-                        </div>
-                        <div class="card">
-
-                            <img src="/images/c.png" alt="C Programming language" >
-
-                            <p>Basic programming and problem solving</p>
-
-                        </div>
-                        <div class="card">
-
-                            <img src="/images/java.png" alt="Java" >
-
-                            <p>Object-oriented programming</p>
-
-                        </div>
-                        <div class="card">
-
-                            <img src="/images/python.png" alt="Python" >
-
-                            <p>Basic scripting and programming</p>
-
-                        </div>
                     </div>
                 </section>
             </section>
@@ -245,60 +231,58 @@ defineProps<{
 
                 <section class="project-container">
 
-                    <h2 >Projects</h2>
+                    <h2>Projects</h2>
 
                     <div class="projecto-card-container">
-                    
-                        <div class="project-card">
 
-                            <img src="/images/Project1.png" alt="Project 1" width="300" height="200">
+                        <div
+                            v-for="project in projects"
+                            :key="project.id"
+                            class="project-card"
+                        >
 
-                            <h3>Project 1</h3>
+                            <img
+                                v-if="project.image"
+                                :src="project.image"
+                                :alt="project.title"
+                            />
 
-                            <p class="description">This is a simple webpage that I created using HTML and CSS. It showcases my skills in web development and design.</p>
+                            <div v-else class="project-placeholder">
+                                No Image Available
+                            </div>
 
-                            <p class="technologies">
+                            <h3>{{ project.title }}</h3>
 
-                            <strong>Technologies:</strong> HTML, CSS, JavaScript, REST API
-                            
+                            <p class="description">
+                                {{ project.description }}
                             </p>
 
-                            <a href="#" class="project-button"  target="_blank">View Project</a>
+                            <p class="technologies">
+                                <strong>Category:</strong>
+                                {{ project.category }}
+                            </p>
+
+                            <a
+                                v-if="project.project_url"
+                                :href="project.project_url"
+                                class="project-button"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project
+                            </a>
 
                         </div>
 
-                        <div class="project-card">
+                        <p
+                            v-if="projects.length === 0"
+                            class="empty-projects"
+                        >
+                            No projects available yet.
+                        </p>
 
-                            <img src="/images/Project2.png" alt="Project 2" width="300" height="200">
-
-                            <h3>Project 2</h3>
-
-                            <p class="description">This is a JavaScript project that demonstrates my ability to create interactive web experiences. It includes various features and functionalities.</p>
-
-                            <p class="technologies">
-                            <strong>Technologies:</strong> HTML, CSS, JavaScript, REST API
-                            </p>
-
-                            <a href="#" class="project-button"  target="_blank" >View Project</a>
-
-                        </div>
-
-                        <div class="project-card">
-
-                            <img src="/images/Project3.png" alt="Project 3" width="300" height="200">
-
-                            <h3>Project 3</h3>
-
-                            <p class="description">This is a Python project that showcases my programming skills. It includes various algorithms and data structures.</p>
-
-                            <p class="technologies">
-                            <strong>Technologies:</strong> HTML, CSS, JavaScript, REST API
-                            </p>
-
-                            <a href="#" class="project-button" target="_blank">View Project</a>
-
-                        </div>
                     </div>
+
                 </section>
 
             </section>

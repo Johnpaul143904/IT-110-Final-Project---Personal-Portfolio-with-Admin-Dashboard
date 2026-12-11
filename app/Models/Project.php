@@ -11,5 +11,6 @@ class Project extends Model
         'description',
         'category',
         'project_url',
+        'image',
     ];
 }

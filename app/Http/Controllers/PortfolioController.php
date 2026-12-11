@@ -8,6 +8,7 @@ use App\Models\Profile;
 use App\Models\Hobby;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Models\Skill;
 
 class PortfolioController extends Controller
 {
@@ -17,6 +18,7 @@ class PortfolioController extends Controller
             'projects' => Project::latest()->get(),
             'profile' => Profile::findOrFail(1),
             'hobbies' => Hobby::orderBy('id')->get(),
+            'skills' => Skill::orderBy('id')->get(),
         ]);
     }
 }
