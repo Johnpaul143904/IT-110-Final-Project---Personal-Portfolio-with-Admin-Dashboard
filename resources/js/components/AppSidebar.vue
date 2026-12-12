@@ -12,6 +12,7 @@ import {
     GraduationCap,
     Mail,
     Globe,
+    MessageSquare,
 } from '@lucide/vue';
 
 import AppLogo from '@/components/AppLogo.vue';
@@ -67,6 +68,11 @@ const mainNavItems: NavItem[] = [
         title: 'Contact',
         href: '/admin/contact',
         icon: Mail,
+    },
+    {
+        title: 'Messages',
+        href: '/admin/messages',
+        icon: MessageSquare,
     },
     {
         title: 'View Portfolio',

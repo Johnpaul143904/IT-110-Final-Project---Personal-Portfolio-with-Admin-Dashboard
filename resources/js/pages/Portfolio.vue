@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import '../../css/portfolio.css';
 import backgroundImage from '../../images/background.jpg';
 
@@ -41,12 +42,44 @@ interface Skill {
     description: string | null;
 }
 
+interface Experience {
+    id: number;
+    year: string;
+    title: string;
+    institution: string;
+    details: string;
+}
+
 defineProps<{
     profile: Profile;
     projects: Project[];
     hobbies: Hobby[];
     skills: Skill[];
+    experiences: Experience[];
 }>();
+
+const messageSent = ref(false);
+
+const contactForm = useForm({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+});
+
+function sendMessage() {
+    messageSent.value = false;
+
+    contactForm.post('/contact/messages', {
+        preserveScroll: true,
+
+        onSuccess: () => {
+            contactForm.reset();
+            messageSent.value = true;
+        },
+    });
+}
+
 </script>
 
 
@@ -288,7 +321,7 @@ defineProps<{
             </section>
 
             <section class="education" id="Education">
-                
+
                 <h2>Education & Experience</h2>
 
                 <section class="table-container">
@@ -296,50 +329,41 @@ defineProps<{
                     <table>
 
                         <thead>
-
                             <tr>
                                 <th>Year</th>
                                 <th>Education / Experience</th>
                                 <th>Institution</th>
                                 <th>Details</th>
                             </tr>
-
                         </thead>
 
                         <tbody>
 
-                            <tr>
+                            <tr
+                                v-for="experience in experiences"
+                                :key="experience.id"
+                            >
+                                <td>{{ experience.year }}</td>
 
-                                <td>2024 – Present</td>
-                                <td>BS Information Technology</td>
-                                <td>Caraga State University</td>
-                                <td>Currently pursuing a bachelor's degree in IT.</td>
+                                <td>{{ experience.title }}</td>
+
+                                <td>{{ experience.institution }}</td>
+
+                                <td>{{ experience.details }}</td>
                             </tr>
 
-                            <tr>
-                                <td>2023 – 2024</td>
-                                <td>Senior High School</td>
-                                <td>Maguinda National High School</td>
-                                <td>Completed senior high school education.</td>
-                            </tr>
-
-                            <tr>
-                                <td>2018 – 2023</td>
-                                <td>Junior High School</td>
-                                <td>Maguinda National High School</td>
-                                <td>Completed senior high school education.</td>
-                            </tr>
-
-                            <tr>
-                                <td>2026</td>
-                                <td>Web Development Projects</td>
-                                <td>Academic Projects</td>
-                                <td>Practiced HTML, CSS, JavaScript, and API integration.</td>
+                            <tr v-if="experiences.length === 0">
+                                <td colspan="4" style="text-align: center;">
+                                    No experience records available yet.
+                                </td>
                             </tr>
 
                         </tbody>
+
                     </table>
+
                 </section>
+
             </section>
 
             <section class="contact-container" id="contact">
@@ -351,54 +375,125 @@ defineProps<{
                     Feel free to send me a message.
                 </p>
 
-                <form class="contact-form" @submit.prevent>
+                <form class="contact-form" @submit.prevent="sendMessage">
 
+                    <!-- Success Message -->
+                    <div
+                        v-if="messageSent"
+                        class="message-success"
+                        role="status"
+                    >
+                        Your message has been sent successfully.
+                        Thank you for contacting me!
+                    </div>
+
+                    <!-- Full Name -->
                     <div class="form-group">
+
                         <label for="name">Full Name</label>
+
                         <input
+                            v-model="contactForm.name"
                             type="text"
                             id="name"
                             name="name"
                             placeholder="Enter your full name"
+                            maxlength="255"
                             required
                         >
+
+                        <p
+                            v-if="contactForm.errors.name"
+                            class="form-error"
+                        >
+                            {{ contactForm.errors.name }}
+                        </p>
+
                     </div>
 
+                    <!-- Email Address -->
                     <div class="form-group">
+
                         <label for="email">Email Address</label>
+
                         <input
+                            v-model="contactForm.email"
                             type="email"
                             id="email"
                             name="email"
                             placeholder="Enter your email address"
+                            maxlength="255"
                             required
                         >
+
+                        <p
+                            v-if="contactForm.errors.email"
+                            class="form-error"
+                        >
+                            {{ contactForm.errors.email }}
+                        </p>
+
                     </div>
 
+                    <!-- Subject -->
                     <div class="form-group">
+
                         <label for="subject">Subject</label>
+
                         <input
+                            v-model="contactForm.subject"
                             type="text"
                             id="subject"
                             name="subject"
                             placeholder="Enter the subject"
+                            maxlength="255"
                             required
                         >
+
+                        <p
+                            v-if="contactForm.errors.subject"
+                            class="form-error"
+                        >
+                            {{ contactForm.errors.subject }}
+                        </p>
+
                     </div>
 
+                    <!-- Message -->
                     <div class="form-group">
+
                         <label for="message">Message</label>
+
                         <textarea
+                            v-model="contactForm.message"
                             id="message"
                             name="message"
                             rows="6"
                             placeholder="Write your message here..."
+                            maxlength="5000"
                             required
                         ></textarea>
+
+                        <p
+                            v-if="contactForm.errors.message"
+                            class="form-error"
+                        >
+                            {{ contactForm.errors.message }}
+                        </p>
+
                     </div>
 
-                    <button type="submit" class="send-btn">
-                        Send Message
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        class="send-btn"
+                        :disabled="contactForm.processing"
+                    >
+                        {{
+                            contactForm.processing
+                                ? 'Sending Message...'
+                                : 'Send Message'
+                        }}
                     </button>
 
                 </form>

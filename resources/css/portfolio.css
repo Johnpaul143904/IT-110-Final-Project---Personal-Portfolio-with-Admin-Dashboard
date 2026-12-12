@@ -455,6 +455,7 @@ html {
 
     h2 {
         font-size: 22px;
+        font-weight: 700;
         color: white;
         background-color: #1f4d3a;
         margin-bottom: 20px;
@@ -464,12 +465,12 @@ html {
 
     .table-container {
         width: 100%;
-        overflow-x: auto; /* allows horizontal scrolling on smaller screens. */
+        overflow-x: auto;
     }
 
     table {
         width: 100%;
-        border-collapse: collapse; /* joins adjacent borders */
+        border-collapse: collapse;
         background-color: white;
         text-align: left;
     }
@@ -477,6 +478,7 @@ html {
     th {
         background-color: #1f4d3a;
         color: white;
+        font-weight: 700;
         padding: 15px;
         border: 1px solid #1f4d3a;
     }
@@ -485,6 +487,9 @@ html {
         padding: 15px;
         border: 1px solid #b5cbbd;
         color: #333;
+        overflow-wrap: anywhere;
+        white-space: pre-line;
+        vertical-align: top;
     }
 
     tbody tr:nth-child(even) {
@@ -608,7 +613,7 @@ html {
 /* TABLET*/
 @media (max-width: 768px) {
 
-    /* Navbar: remove the extra left padding of the ul, tighten spacing, allow wrapping */
+    /* Navbar */
     .navbar {
         flex-wrap: wrap;
         padding: 10px 15px;
@@ -616,16 +621,46 @@ html {
         .logo {
             padding-left: 0;
         }
+
+        .nav-links {
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-left: 0;
+            padding-right: 0;
+        }
     }
 
-    .nav-links {
-        flex-wrap: wrap;
-        gap: 20px;
-        padding-left: 0;
-        padding-right: 0;
+    /* About Me: stack the two columns */
+    .info-container {
+        flex-direction: column;
+
+        .info,
+        .info2 {
+            width: 100%;
+        }
+
+        .info {
+            border-right: none;
+            border-bottom: 2px solid #1f4d3a;
+        }
     }
 
-    /* About: stack the two columns */
+    /* Contact information */
+    .info .contact li {
+        img,
+        i {
+            flex-shrink: 0;
+        }
+    }
+
+    /* Skills */
+    .skills-container {
+        .skills {
+            justify-content: center;
+        }
+    }
+
+    /* Projects: two cards per row */
     .project-container {
         .projecto-card-container {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -633,30 +668,6 @@ html {
 
         .project-card {
             padding: 20px;
-        }
-    }
-
-        .info .contact li {
-            img,
-            i {
-                flex-shrink: 0; /*prevents an element from shrinking/mogamay in size within a flex container.*/
-            }
-        }
-
-    .skills-container {
-        .skills {
-            justify-items: center;
-        }
-    }
-
-    .projecto-card-container {
-        justify-content: center;
-    }
-
-    /*to make this two cards per row that set element inside as full. inshort dili matandog ang size even mogamay*/
-    .project-container {
-        .project-card {
-            flex: 0 1 calc(50% - 42px); /*flex-grow, flex-shrink, ug flex-basis.*/
             min-width: 0;
         }
     }
@@ -997,4 +1008,30 @@ html {
 
 .portfolio-page section[id] {
     scroll-margin-top: 10px;
+}
+
+
+/* Contact Form Notifications */
+
+.contact-form .message-success {
+    background-color: #dceadf;
+    color: #1f4d3a;
+    border: 1px solid #84c0a6;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.contact-form .form-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+    text-align: left;
+}
+
+.contact-form .send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

@@ -8,16 +8,28 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HobbyController;
 use App\Http\Controllers\SkillController;
+use App\Http\Controllers\ExperienceController;
+use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\DashboardController;
 
 // Public Portfolio
 Route::get('/', [PortfolioController::class, 'index'])
     ->name('home');
 
+// Public contact message submission
+Route::post('/contact/messages', [
+    ContactMessageController::class,
+    'store'
+])
+    ->middleware('throttle:5,1')
+    ->name('contact.messages.store');
+
 // Private Admin Dashboard
 Route::middleware(['auth', 'verified', 'owner'])->group(function () {
 
     // Dashboard
-    Route::inertia('/dashboard', 'Dashboard')
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
     // Manage Home
@@ -55,11 +67,20 @@ Route::middleware(['auth', 'verified', 'owner'])->group(function () {
 
     Route::delete('/admin/skills/{skill}', [SkillController::class, 'destroy'])
         ->name('admin.skills.destroy');
-    ;
 
-    // Manage Experience
-    Route::inertia('/admin/experience', 'admin/Experience')
+    // Education & Experience Management
+
+    Route::get('/admin/experience', [ExperienceController::class, 'index'])
         ->name('admin.experience');
+
+    Route::post('/admin/experience', [ExperienceController::class, 'store'])
+        ->name('admin.experience.store');
+
+    Route::put('/admin/experience/{experience}', [ExperienceController::class, 'update'])
+        ->name('admin.experience.update');
+
+    Route::delete('/admin/experience/{experience}', [ExperienceController::class, 'destroy'])
+        ->name('admin.experience.destroy');
 
     // Manage Projects
     Route::get('/projects', [ProjectController::class, 'index'])
@@ -83,6 +104,28 @@ Route::middleware(['auth', 'verified', 'owner'])->group(function () {
 
     Route::delete('/admin/hobbies/{hobby}', [HobbyController::class, 'destroy'])
         ->name('admin.hobbies.destroy');
+
+    // Contact Message Management
+
+    Route::get('/admin/messages', [
+        ContactMessageController::class,
+        'index'
+    ])->name('admin.messages');
+
+    Route::patch('/admin/messages/{contactMessage}/read', [
+        ContactMessageController::class,
+        'markAsRead'
+    ])->name('admin.messages.read');
+
+    Route::patch('/admin/messages/{contactMessage}/unread', [
+        ContactMessageController::class,
+        'markAsUnread'
+    ])->name('admin.messages.unread');
+
+    Route::delete('/admin/messages/{contactMessage}', [
+        ContactMessageController::class,
+        'destroy'
+    ])->name('admin.messages.destroy');
 });
 
 require __DIR__.'/settings.php';
