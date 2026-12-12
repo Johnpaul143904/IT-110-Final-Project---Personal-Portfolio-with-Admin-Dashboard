@@ -11,6 +11,7 @@ use App\Http\Controllers\SkillController;
 use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ContactLinkController;
 
 // Public Portfolio
 Route::get('/', [PortfolioController::class, 'index'])
@@ -126,6 +127,17 @@ Route::middleware(['auth', 'verified', 'owner'])->group(function () {
         ContactMessageController::class,
         'destroy'
     ])->name('admin.messages.destroy');
+
+    // Contact Links Management
+
+    Route::post('/admin/contact-links', [ContactLinkController::class, 'store'])
+        ->name('admin.contact-links.store');
+
+    Route::put('/admin/contact-links/{contactLink}', [ContactLinkController::class, 'update'])
+        ->name('admin.contact-links.update');
+
+    Route::delete('/admin/contact-links/{contactLink}', [ContactLinkController::class, 'destroy'])
+        ->name('admin.contact-links.destroy');
 });
 
 require __DIR__.'/settings.php';

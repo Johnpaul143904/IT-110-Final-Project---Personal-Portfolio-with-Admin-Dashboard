@@ -1035,3 +1035,570 @@ html {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* =========================================
+   MODERN PROJECT CARD DESIGN
+========================================= */
+
+/* Project Card Layout */
+.portfolio-page #projects .projecto-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+}
+
+/* Project Card */
+.portfolio-page #projects .project-card {
+    flex: 0 1 calc((100% - 48px) / 3);
+    width: 100%;
+    max-width: 540px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    background-color: #ffffff;
+    color: #16382a;
+
+    border: 1px solid #d4e2d8;
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(31, 77, 58, 0.06);
+
+    text-align: left;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Card Hover Effect */
+.portfolio-page #projects .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(31, 77, 58, 0.15);
+}
+
+/* Image Container */
+.portfolio-page #projects .project-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #edf5ef;
+}
+
+/* Project Image */
+.portfolio-page #projects .project-image img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+/* Image Hover Effect */
+.portfolio-page #projects .project-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Missing Image Placeholder */
+.portfolio-page #projects .project-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+
+    background-color: #edf5ef;
+    color: #52695c;
+    font-size: 14px;
+}
+
+/* Project Content */
+.portfolio-page #projects .project-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+    gap: 14px;
+}
+
+/* Project Category */
+.portfolio-page #projects .project-category {
+    margin: 0;
+    padding: 0;
+
+    color: #2e7658;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+/* Project Title */
+.portfolio-page #projects .project-card h3 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    background-color: transparent;
+    color: #16382a;
+
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+
+    overflow-wrap: anywhere;
+}
+
+/* Project Description */
+.portfolio-page #projects .project-card .description {
+    margin: 0;
+    padding: 0;
+
+    color: #52695c;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: justify;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Project Footer */
+.portfolio-page #projects .project-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #d4e2d8;
+}
+
+/* View Project Link */
+.portfolio-page #projects .project-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    background-color: transparent;
+    color: #1f4d3a;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: left;
+
+    transition: color 0.3s ease;
+}
+
+/* Link Hover */
+.portfolio-page #projects .project-button:hover {
+    background-color: transparent;
+    color: #2e7658;
+}
+
+.portfolio-page #projects .project-button svg {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-page #projects .project-button:hover svg {
+    transform: translate(3px, -3px);
+}
+
+/* Keyboard Focus */
+.portfolio-page #projects .project-button:focus-visible {
+    outline: 2px solid #2e7658;
+    outline-offset: 5px;
+}
+
+/* Empty Projects */
+.portfolio-page #projects .empty-projects {
+    width: 100%;
+    padding: 40px 20px;
+    color: #52695c;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE PROJECT CARDS
+========================================= */
+
+/* Tablet: Two Cards */
+@media (max-width: 1024px) {
+
+    .portfolio-page #projects .project-card {
+        flex: 0 1 calc((100% - 24px) / 2);
+    }
+
+    .portfolio-page #projects .project-content {
+        padding: 20px;
+    }
+
+}
+
+/* Mobile: One Card */
+@media (max-width: 600px) {
+
+    .portfolio-page #projects .projecto-card-container {
+        gap: 20px;
+    }
+
+    .portfolio-page #projects .project-card {
+        flex: 0 1 100%;
+    }
+
+    .portfolio-page #projects .project-content {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .portfolio-page #projects .project-card h3 {
+        font-size: 19px;
+    }
+
+    .portfolio-page #projects .project-card .description {
+        font-size: 14px;
+    }
+
+    .portfolio-page #projects .project-category {
+        font-size: 11px;
+    }
+
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-page #projects .project-card,
+    .portfolio-page #projects .project-image img,
+    .portfolio-page #projects .project-button svg {
+        transition: none;
+    }
+
+    .portfolio-page #projects .project-card:hover,
+    .portfolio-page #projects .project-card:hover img,
+    .portfolio-page #projects .project-button:hover svg {
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   MODERN CONTACT SECTION DESIGN
+========================================= */
+
+/* Main Contact Section */
+.portfolio-page #contact {
+    padding: 10px 20px 30px;
+    background-color: #dceadf;
+}
+
+/* Section Heading */
+.portfolio-page #contact h2 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Section Description */
+.portfolio-page #contact .contact-description {
+    margin: 20px auto 30px;
+    color: #52695c;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Two-column Layout */
+.portfolio-page #contact .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Contact Panels */
+.portfolio-page #contact .contact-links-panel,
+.portfolio-page #contact .contact-form {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 30px;
+
+    background-color: #ffffff;
+    color: #16382a;
+
+    border: 1px solid #d4e2d8;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 12px rgba(31, 77, 58, 0.06);
+    text-align: left;
+}
+
+/* Panel Headings */
+.portfolio-page #contact .contact-layout h3 {
+    margin: 0 0 10px;
+
+    color: #1f4d3a;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Panel Description */
+.portfolio-page #contact .panel-description {
+    margin: 0 0 25px;
+
+    color: #52695c;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Contact Links List */
+.portfolio-page #contact .contact-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Individual Contact Item */
+.portfolio-page #contact .contact-link-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-width: 0;
+    padding: 15px;
+
+    background-color: #f3f7f4;
+    border: 1px solid #d4e2d8;
+    border-radius: 12px;
+
+    color: #16382a;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Clickable Contact Hover */
+.portfolio-page #contact .clickable-contact:hover {
+    background-color: #edf5ef;
+    border-color: #84c0a6;
+    transform: translateY(-2px);
+}
+
+/* Contact Icon Container */
+.portfolio-page #contact .contact-link-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background-color: #1f4d3a;
+    color: #ffffff;
+
+    border-radius: 10px;
+}
+
+/* Contact Details */
+.portfolio-page #contact .contact-link-details {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Contact Label */
+.portfolio-page #contact .contact-link-details h4 {
+    margin: 0 0 5px;
+
+    color: #1f4d3a;
+    font-size: 15px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* Contact Value */
+.portfolio-page #contact .contact-link-details p {
+    margin: 0;
+
+    color: #52695c;
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+/* External Link Arrow */
+.portfolio-page #contact .contact-link-arrow {
+    color: #2e7658;
+    flex-shrink: 0;
+}
+
+/* Empty Contact State */
+.portfolio-page #contact .empty-contact-links {
+    padding: 25px 15px;
+    text-align: center;
+    color: #52695c;
+    font-size: 14px;
+}
+
+/* Form Labels */
+.portfolio-page #contact .contact-form label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Form Inputs */
+.portfolio-page #contact .contact-form input,
+.portfolio-page #contact .contact-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+
+    background-color: #f8faf8;
+    color: #16382a;
+
+    border: 1px solid #b5cbbd;
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+/* Input Placeholder */
+.portfolio-page #contact input::placeholder,
+.portfolio-page #contact textarea::placeholder {
+    color: #75877b;
+}
+
+/* Send Message Button */
+.portfolio-page #contact .send-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 15px;
+    border-radius: 8px;
+
+    background-color: #1f4d3a;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.portfolio-page #contact .send-btn:hover:not(:disabled) {
+    background-color: #2e7658;
+}
+
+.portfolio-page #contact .send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Keyboard Accessibility */
+.portfolio-page #contact .clickable-contact:focus-visible {
+    outline: 2px solid #2e7658;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE CONTACT DESIGN
+========================================= */
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    .portfolio-page #contact .contact-layout {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+        gap: 20px;
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .portfolio-page #contact {
+        margin: 10px;
+        padding: 15px 12px 20px;
+    }
+
+    .portfolio-page #contact .contact-links-panel,
+    .portfolio-page #contact .contact-form {
+        padding: 20px 15px;
+        border-radius: 12px;
+    }
+
+    .portfolio-page #contact .contact-layout h3 {
+        font-size: 21px;
+    }
+
+    .portfolio-page #contact .contact-link-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .portfolio-page #contact .contact-link-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .portfolio-page #contact .contact-link-details h4 {
+        font-size: 14px;
+    }
+
+    .portfolio-page #contact .contact-link-details p {
+        font-size: 12px;
+    }
+
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-page #contact .contact-link-item,
+    .portfolio-page #contact .send-btn {
+        transition: none;
+    }
+
+    .portfolio-page #contact .clickable-contact:hover,
+    .portfolio-page #contact .send-btn:hover {
+        transform: none;
+    }
+
+}

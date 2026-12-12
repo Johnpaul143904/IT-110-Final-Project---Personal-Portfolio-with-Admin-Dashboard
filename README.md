@@ -16,6 +16,17 @@ A database-driven personal portfolio with a public website and a private adminis
 - Contact form and private inbox with read/unread status, search, filtering and deletion.
 - Dynamic dashboard with database statistics, recent messages and quick navigation.
 
+### Contact and Social Media Management
+
+- Add, edit, and delete contact links.
+- Support for email, phone, location, and social media.
+- Control public visibility of contact information.
+- Customize contact display order.
+- Dynamic contact information in the public portfolio.
+- Clickable email, phone, and social media links.
+- Responsive contact section with a messaging form.
+- Owner-only access and server-side validation.
+
 ## Technology Stack
 
 | Technology | Purpose |

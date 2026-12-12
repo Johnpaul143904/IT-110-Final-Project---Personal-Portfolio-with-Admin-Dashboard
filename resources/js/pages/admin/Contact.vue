@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3';
+import ContactLinkManager from '@/components/ContactLinkManager.vue';
 
 import {
     Contact,
@@ -21,8 +22,19 @@ interface Profile {
     facebook: string | null;
 }
 
+interface ContactLink {
+    id: number;
+    platform: string;
+    label: string;
+    value: string;
+    icon: string | null;
+    is_active: boolean;
+    sort_order: number;
+}
+
 const props = defineProps<{
     profile: Profile;
+    contactLinks: ContactLink[];
 }>();
 
 // Contact information form
@@ -47,6 +59,8 @@ function saveChanges() {
         preserveScroll: true,
     });
 }
+
+
 </script>
 
 <template>
@@ -630,6 +644,12 @@ function saveChanges() {
             </section>
 
         </div>
+
+        <!-- CONTACT AND SOCIAL LINKS MANAGEMENT -->
+
+        <ContactLinkManager
+            :contact-links="props.contactLinks"
+        />
 
     </div>
 </template>

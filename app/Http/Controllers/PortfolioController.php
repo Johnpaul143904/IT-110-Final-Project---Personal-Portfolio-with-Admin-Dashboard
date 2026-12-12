@@ -10,6 +10,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use App\Models\Skill;
 use App\Models\Experience;
+use App\Models\ContactLink;
 
 class PortfolioController extends Controller
 {
@@ -21,6 +22,10 @@ class PortfolioController extends Controller
             'hobbies' => Hobby::orderBy('id')->get(),
             'skills' => Skill::orderBy('id')->get(),
             'experiences' => Experience::orderBy('id')->get(),
+            'contactLinks' => ContactLink::where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get(),
         ]);
     }
 }

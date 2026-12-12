@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             HobbySeeder::class,
             SkillSeeder::class,
             ExperienceSeeder::class,
+            ContactLinkSeeder::class,
         ]);
     }
 }
